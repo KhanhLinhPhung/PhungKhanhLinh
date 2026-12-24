@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt | Phùng Khánh Linh</title>
+  <style>
+    :root {
+      --bg: #081224;
+      --card: #0e1e38;
+      --text: #e6f0ff;
+      --muted: #9eb6d9;
+      --accent: #38bdf8;
+      --border: rgba(56, 189, 248, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 20px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #071020 0%, #0b1a33 100%);
+      color: var(--text);
+      line-height: 1.68;
+    }
+    .doc-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .doc-badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: 24px;
+      line-height: 1.3;
+      color: #f0f7ff;
+    }
+    h2 {
+      margin: 22px 0 10px;
+      font-size: 17px;
+      color: #7dd3fc;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    .doc-figure {
+      margin: 16px 0;
+      padding: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .doc-figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      font-weight: 700;
+    }
+  </style>
+
+<style id="sky-dark-override">
+  html, body {
+    background: #071324 !important;
+    color: #f0f9ff !important;
+  }
+  body, p, li, td, th, div, span, h1, h2, h3, h4, h5, h6 {
+    color: #f0f9ff !important;
+    background-color: transparent !important;
+  }
+  h1, h2, h3, h4, strong, b {
+    color: #7dd3fc !important;
+  }
+  table, th, td {
+    border-color: rgba(125, 211, 252, 0.28) !important;
+  }
+  th {
+    background-color: rgba(14, 58, 102, 0.7) !important;
+  }
+  a {
+    color: #38bdf8 !important;
+  }
+  img {
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    max-width: 100%;
+    height: auto;
+  }
+</style>
+
+</head>
+<body>
+  <article class="doc-shell">
+    <div class="doc-badge">Phùng Khánh Linh · MSV 25063190 · Học phần Nhập môn Công nghệ số</div>
+    <h1>Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt</h1>
+    <h2>BÁO CÁO THỰC HÀNH</h2><h2>THỬ NGHIỆM VÀ ĐÁNH GIÁ HIỆU QUẢ CỦA CÁC PHIÊN BẢN PROMPT TRONG HỌC TẬP</h2><p>Sinh viên thực hiện: Phùng Khánh Linh</p><p>Lớp: VNU1001 QHL 5</p><p>Ngày nộp: 2/11/2026</p><h2>1. Giới thiệu chủ đề nghiên cứu</h2><p>Trong bối cảnh trí tuệ nhân tạo ngày càng được ứng dụng rộng rãi trong giáo dục đại học, kỹ năng xây dựng prompt có vai trò quan trọng đối với chất lượng và tính hữu ích của kết quả do AI tạo ra. Một yêu cầu quá chung chung có thể dẫn đến câu trả lời thiếu trọng tâm, trong khi prompt được thiết kế rõ ràng về mục tiêu, bối cảnh, cấu trúc và tiêu chí đánh giá có thể giúp cải thiện đáng kể chất lượng đầu ra.</p><p>Báo cáo này nhằm khảo sát hiệu quả của ba mức độ prompt gồm cơ bản, cải tiến và nâng cao đối với ba tác vụ học tập: tóm tắt tài liệu học thuật, giải thích khái niệm phức tạp và xây dựng bộ câu hỏi ôn tập. Chủ đề em lựa chọn là “Pháp luật về bảo vệ dữ liệu cá nhân tại Việt Nam”. Thông qua việc thử nghiệm trên cùng một công cụ AI và đối chiếu kết quả theo các tiêu chí thống nhất, báo cáo phân tích mối liên hệ giữa cách thiết kế prompt và chất lượng đầu ra, từ đó đề xuất các nguyên tắc sử dụng AI hiệu quả trong học tập.</p><h2>2. Phương pháp thực hiện</h2><p>Báo cáo sử dụng ChatGPT làm công cụ thử nghiệm với ba tác vụ học tập thuộc chủ đề “Pháp luật về bảo vệ dữ liệu cá nhân tại Việt Nam”. Mỗi tác vụ được thiết kế thành ba phiên bản prompt: cơ bản, cải tiến và nâng cao, tương ứng với tổng cộng chín lần thử nghiệm.</p><p>Để bảo đảm khả năng so sánh, các phiên bản trong cùng một tác vụ sử dụng chung tài liệu hoặc nội dung đầu vào, cùng công cụ AI và cùng tiêu chí đánh giá. Sự khác biệt chủ yếu nằm ở mức độ cụ thể của yêu cầu, cấu trúc hướng dẫn, vai trò được giao và các tiêu chí kiểm soát đầu ra.</p><p>Kết quả được đánh giá theo năm tiêu chí: độ chính xác, tính đầy đủ, cấu trúc trình bày, mức độ hữu ích đối với học tập và khả năng kiểm chứng thông tin. Đối với nội dung pháp luật, các quy định và căn cứ viện dẫn phải được đối chiếu với nguồn chính thức.</p><h2>3. Thực nghiệm</h2><p>a. Tác vụ 1: Tóm tắt tài liệu học thuật</p><p>- Prompt cơ bản: “ https://vjn.vietnamhoinhap.vn/plql/article/view/222Hãy tóm tắt tài liệu sau về pháp luật bảo vệ dữ liệu cá nhân tại Việt Nam</p><figure class="doc-figure"><img src="images/b3-img-1.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 1" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-2.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 2" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-3.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 3" loading="lazy"></figure><p>- Prompt cải tiến: “ https://vjn.vietnamhoinhap.vn/plql/article/view/222Đóng vai trợ giảng đại học. Hãy tóm tắt tài liệu sau cho sinh viên Luật trong 250–300 từ. Trình bày theo bốn phần: vấn đề nghiên cứu, luận điểm chính, căn cứ được tài liệu đề cập và kết luận. Không thêm thông tin ngoài tài liệu. Nếu có nội dung không rõ, hãy nêu rõ.”</p><figure class="doc-figure"><img src="images/b3-img-4.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 4" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-5.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 5" loading="lazy"></figure><p>- Prompt nâng cao: “ https://vjn.vietnamhoinhap.vn/plql/article/view/222Đóng vai trợ giảng chuyên về phương pháp nghiên cứu pháp lý. Hãy tóm tắt tài liệu theo quy trình: xác định vấn đề nghiên cứu, chọn lọc 3–5 luận điểm chính, nhận diện bằng chứng và căn cứ pháp lý, sau đó tổng hợp kết luận và ý nghĩa học thuật. Trình bày trong 250–300 từ, gồm các mục rõ ràng. Phân biệt nhận định của tác giả với quy định pháp luật. Không tự tạo trích dẫn, số liệu hoặc điều luật. Cuối bài, lập bảng gồm luận điểm, bằng chứng và vị trí trong tài liệu nếu xác định được. Tự kiểm tra tính chính xác và đầy đủ trước khi trả lời. Chỉ sử dụng thông tin có trong tài liệu được cung cấp.”</p><figure class="doc-figure"><img src="images/b3-img-6.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 6" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-7.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 7" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-8.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 8" loading="lazy"></figure><p>b. Tác vụ 2: Giải thích khái niệm phức tạp</p><p>“ Khái niệm dữ liệu cá nhân và sự khác biệt giữa dữ liệu cá nhân cơ bản với dữ liệu cá nhân nhạy cảm.”</p><p>- Prompt cơ bản: “Giải thích dữ liệu cá nhân và phân biệt dữ liệu cá nhân cơ bản với dữ liệu cá nhân nhạy cảm theo pháp luật Việt Nam hiện hành.”</p><figure class="doc-figure"><img src="images/b3-img-9.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 9" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-10.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 10" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-11.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 11" loading="lazy"></figure><p>- Prompt cải tiến: “Đóng vai giảng viên Luật. Giải thích dữ liệu cá nhân cho sinh viên năm thứ hai bằng ngôn ngữ dễ hiểu. Trình bày khái niệm, đặc điểm, sự khác biệt giữa dữ liệu cá nhân cơ bản và dữ liệu cá nhân nhạy cảm, cùng ví dụ minh họa. Sử dụng bảng so sánh và căn cứ pháp luật Việt Nam hiện hành. Nêu rõ nguồn và điều khoản được viện dẫn; không đoán nếu chưa xác minh được.”</p><figure class="doc-figure"><img src="images/b3-img-12.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 12" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-13.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 13" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-14.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 14" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-15.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 15" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-16.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 16" loading="lazy"></figure><p>- Prompt nâng cao: “Đóng vai giảng viên chuyên ngành pháp luật về bảo vệ dữ liệu cá nhân. Hãy giải thích khái niệm dữ liệu cá nhân cho sinh viên chưa có kiến thức chuyên sâu. Thực hiện lần lượt: (1) nêu định nghĩa theo văn bản pháp luật hiện hành; (2) lập bảng phân biệt dữ liệu cá nhân cơ bản và dữ liệu cá nhân nhạy cảm; (3) đưa ra hai tình huống minh họa và phân tích; (4) đặt ba câu hỏi kiểm tra kèm đáp án giải thích. Phân biệt quy định pháp luật với ví dụ tự xây dựng. Kiểm tra hiệu lực văn bản và điều khoản trước khi viện dẫn. Không khẳng định một loại dữ liệu thuộc nhóm nào nếu chưa có đủ căn cứ. Cuối cùng, tự rà soát các lỗi về khái niệm, ví dụ và căn cứ pháp lý.”</p><figure class="doc-figure"><img src="images/b3-img-17.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 17" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-18.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 18" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-19.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 19" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-20.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 20" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-21.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 21" loading="lazy"></figure><p>c. Tác vụ 3: Tạo bộ câu hỏi ôn tập</p><p>- Prompt cơ bản: “Tạo 5 câu hỏi ôn tập về pháp luật bảo vệ dữ liệu cá nhân tại Việt Nam, kèm đáp án.”</p><figure class="doc-figure"><img src="images/b3-img-22.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 22" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-23.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 23" loading="lazy"></figure><p>- Prompt cải tiến: “Đóng vai giảng viên Luật. Tạo 5 câu hỏi ôn tập cho sinh viên năm thứ hai, gồm 3 câu trắc nghiệm, 1 câu tự luận ngắn và 1 câu tình huống pháp lý về bảo vệ dữ liệu cá nhân tại Việt Nam. Phân bổ từ mức nhận biết đến vận dụng. Cung cấp đáp án, giải thích ngắn gọn và căn cứ pháp luật có thể kiểm chứng.”</p><figure class="doc-figure"><img src="images/b3-img-24.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 24" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-25.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 25" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-26.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 26" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-27.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 27" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-28.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 28" loading="lazy"></figure><p>- Prompt nâng cao: “Đóng vai giảng viên xây dựng ngân hàng câu hỏi môn Luật. Tạo bộ 5 câu hỏi về pháp luật bảo vệ dữ liệu cá nhân tại Việt Nam gồm 3 câu trắc nghiệm bốn phương án, chỉ có một đáp án đúng; 1 câu tự luận ngắn; và 1 tình huống pháp lý. Phân bổ câu hỏi theo mức nhận biết, thông hiểu và vận dụng. Mỗi câu phải có mục tiêu học tập rõ ràng và không trùng lặp. Cung cấp đáp án, giải thích, thang điểm gợi ý và căn cứ pháp luật có thể kiểm chứng. Với tình huống, phân tích vấn đề pháp lý, quy tắc áp dụng, dữ kiện và kết luận. Chỉ sử dụng văn bản hiện hành đã kiểm chứng; không tự tạo điều luật. Cuối cùng, rà soát độ chính xác, độ khó và tính phân loại của bộ câu hỏi.”</p><figure class="doc-figure"><img src="images/b3-img-29.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 29" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-30.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 30" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-31.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 31" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-32.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 32" loading="lazy"></figure><figure class="doc-figure"><img src="images/b3-img-33.png" alt="Bài 3 – Thử nghiệm và đánh giá hiệu quả các phiên bản prompt - Hình 33" loading="lazy"></figure><h2>4. Kết quả thử nghiệm và so sánh</h2><div class='table-wrap'><table><tr><th>Tác vụ</th><th>Phiên bản</th><th>Kết quả quan sát</th><th>Ưu điểm</th><th>Hạn chế</th><th>Chấm điểm thang 5</th></tr><tr><td>Tóm tắt</td><td>Cơ bản</td><td>Tạo bản tóm tắt, nêu nội dung chính và khung pháp luật được tài liệu đề cập.</td><td>Nhanh, dễ sử dụng, cung cấp thông tin khái quát.</td><td>Chưa quy định độ dài và cấu trúc; mức độ chọn lọc luận điểm chưa được kiểm soát rõ.</td><td>3</td></tr><tr><td>Tóm tắt</td><td>Cải tiến</td><td>Bản tóm tắt được định hướng theo bốn phần và giới hạn 250–300 từ.</td><td>Bố cục rõ, phù hợp yêu cầu học tập.</td><td>Chưa yêu cầu đối chiếu từng luận điểm với vị trí cụ thể trong tài liệu.</td><td>4</td></tr><tr><td>Tóm tắt</td><td>Nâng cao</td><td>Có yêu cầu chọn 3–5 luận điểm, nhận diện bằng chứng và lập bảng đối chiếu.</td><td>Có quy trình rõ ràng, hỗ trợ kiểm tra nguồn và lập luận.</td><td>Đầu ra dài và phức tạp hơn; việc tự kiểm tra không bảo đảm mọi thông tin đều chính xác.</td><td>5</td></tr><tr><td>Giải thích</td><td>Cơ bản</td><td>Giải thích khái niệm, đặc điểm và phân biệt các nhóm dữ liệu.</td><td>Dễ hiểu, cung cấp nền tảng ban đầu.</td><td>Chưa quy định cách trình bày, ví dụ và mức độ phân tích.</td><td>3</td></tr><tr><td>Giải thích</td><td>Cải tiến</td><td>Có bảng so sánh, ví dụ và yêu cầu dẫn nguồn pháp luật.</td><td>Dễ đối chiếu, phù hợp sinh viên Luật.</td><td>Chưa yêu cầu phân tích tình huống và kiểm tra lại toàn bộ lập luận.</td><td>4</td></tr><tr><td>Giải thích</td><td>Nâng cao</td><td>Có định nghĩa, bảng phân biệt, tình huống minh họa và câu hỏi kiểm tra.</td><td>Kết hợp giải thích, vận dụng và tự đánh giá kiến thức.</td><td>Nhiều yêu cầu có thể khiến câu trả lời dài; căn cứ pháp lý vẫn cần kiểm chứng độc lập.</td><td>5</td></tr><tr><td>Câu hỏi ôn tập</td><td>Cơ bản</td><td>Tạo 5 câu hỏi và đáp án.</td><td>Nhanh, có thể dùng để ôn tập ban đầu.</td><td>Chưa quy định dạng câu hỏi, mức độ khó và mục tiêu học tập.</td><td>3</td></tr><tr><td>Câu hỏi ôn tập</td><td>Cải tiến</td><td>Có 3 câu trắc nghiệm, 1 câu tự luận và 1 tình huống pháp lý.</td><td>Cấu trúc rõ, có phân bổ mức độ và căn cứ pháp luật.</td><td>Chưa yêu cầu cụ thể thang điểm và tiêu chí kiểm tra chất lượng từng câu.</td><td>4</td></tr><tr><td>Câu hỏi ôn tập</td><td>Nâng cao</td><td>Bổ sung mục tiêu học tập, giải thích đáp án, thang điểm và phân tích tình huống.</td><td>Hỗ trợ ôn tập có hệ thống, thuận tiện cho tự đánh giá.</td><td>Cần kiểm tra đáp án, độ khó và căn cứ pháp luật trước khi sử dụng.</td><td>5</td></tr></table></div><p>Đánh giá theo 5 tiêu chí</p><p>1. Độ chính xác: Ở tác vụ tóm tắt, cả ba phiên bản đều xác định được nội dung chính của bài nghiên cứu, nhưng các căn cứ và nhận định pháp lý vẫn cần được đối chiếu với tài liệu gốc. Ở tác vụ giải thích, các câu trả lời đã sử dụng Luật Bảo vệ dữ liệu cá nhân năm 2025 và Nghị định 356/2025/NĐ-CP. Tuy nhiên, việc viện dẫn đúng tên văn bản chưa đủ để bảo đảm mọi nhận định đều chính xác. Đối với bộ câu hỏi, đáp án và điều khoản được viện dẫn cũng cần được kiểm tra trước khi sử dụng.</p><p>2. Tính đầy đủ: Prompt cơ bản thường tạo ra nội dung ở mức khái quát. Prompt cải tiến bổ sung yêu cầu về cấu trúc và đối tượng người học. Prompt nâng cao yêu cầu thêm bằng chứng, tình huống, đáp án giải thích hoặc tiêu chí đánh giá. Sự khác biệt thể hiện rõ nhất ở tác vụ tạo câu hỏi: phiên bản cơ bản chưa quy định dạng câu hỏi, trong khi hai phiên bản sau xác định cụ thể các dạng bài cần có.</p><p>3. Cấu trúc trình bày: Kết quả của prompt cải tiến và nâng cao có bố cục rõ ràng hơn nhờ yêu cầu chia mục, lập bảng và phân loại câu hỏi. Đặc biệt, bản tóm tắt nâng cao có bảng đối chiếu luận điểm, bằng chứng và vị trí trong tài liệu; bài giải thích nâng cao có bảng phân biệt và tình huống minh họa; bộ câu hỏi nâng cao được chia thành trắc nghiệm, tự luận và tình huống pháp lý.</p><p>4. Mức độ hữu ích đối với học tập: Prompt cơ bản phù hợp khi cần tiếp cận nhanh kiến thức. Prompt cải tiến hữu ích hơn cho việc ghi chép và ôn tập có hệ thống. Prompt nâng cao hỗ trợ tốt hơn cho việc đọc tài liệu, vận dụng quy định pháp luật và tự kiểm tra kiến thức. Tuy nhiên, lượng thông tin lớn cũng đòi hỏi người học có thời gian đọc, chọn lọc và đánh giá.</p><p>5. Khả năng kiểm chứng thông tin: Prompt cơ bản ít yêu cầu nguồn và căn cứ cụ thể nên việc kiểm tra kết quả có thể khó khăn hơn. Các phiên bản cải tiến và nâng cao yêu cầu nêu căn cứ pháp lý, nguồn tham khảo hoặc vị trí bằng chứng trong tài liệu. Dù vậy, các yêu cầu này chỉ hỗ trợ quá trình kiểm chứng, không chứng minh rằng mọi trích dẫn đều đúng. Người học vẫn cần đối chiếu tài liệu gốc và văn bản pháp luật chính thức.</p><p>Nhận xét: Qua thử nghiệm ba tác vụ, có thể nhận thấy sự khác biệt giữa các phiên bản prompt thể hiện chủ yếu ở mức độ cụ thể của yêu cầu và khả năng kiểm soát đầu ra.</p><p>Prompt cơ bản giúp thu được câu trả lời nhanh nhưng chưa xác định rõ cấu trúc, độ dài và tiêu chí đánh giá.</p><p>Prompt cải tiến bổ sung bối cảnh, đối tượng sử dụng và yêu cầu trình bày nên kết quả có định hướng rõ ràng hơn.</p><p>Prompt nâng cao yêu cầu AI thực hiện nhiệm vụ theo từng bước, bổ sung tiêu chí kiểm tra và tăng khả năng đối chiếu thông tin. Tuy nhiên, các kết quả vẫn cần được đánh giá về tính chính xác và mức độ phù hợp với mục tiêu học tập, đặc biệt khi xử lý căn cứ pháp luật.</p><h2>5. Phân tích hiệu quả của các phiên bản prompt</h2><p>Kết quả thử nghiệm cho thấy hiệu quả của prompt không chỉ phụ thuộc vào độ dài mà còn phụ thuộc vào cách tổ chức yêu cầu, xác định mục tiêu và kiểm soát chất lượng đầu ra. Sự khác biệt giữa ba phiên bản được phân tích qua các yếu tố sau:</p><p>Thứ nhất, vai trò (role prompting). Ở phiên bản cải tiến và nâng cao, việc yêu cầu AI đóng vai trợ giảng hoặc giảng viên Luật giúp xác định góc tiếp cận phù hợp với người học. Điều này đặc biệt hữu ích khi giải thích khái niệm hoặc xây dựng câu hỏi ôn tập. Tuy nhiên, việc giao vai trò không tự bảo đảm thông tin chính xác.</p><p>Thứ hai, bối cảnh và mục tiêu. Prompt cải tiến và nâng cao xác định rõ đối tượng là sinh viên Luật, đồng thời nêu mục đích sử dụng kết quả. Nhờ đó, câu trả lời được định hướng theo nhu cầu học tập thay vì chỉ cung cấp thông tin chung chung.</p><p>Thứ ba, cấu trúc đầu ra. Việc quy định các mục trình bày, giới hạn độ dài, bảng so sánh hoặc dạng câu hỏi giúp kết quả có tổ chức và dễ sử dụng hơn. Chẳng hạn, ở tác vụ giải thích, prompt nâng cao yêu cầu cả tình huống minh họa và câu hỏi kiểm tra, qua đó mở rộng khả năng vận dụng kiến thức.</p><p>Thứ tư, ràng buộc và tiêu chí đánh giá. Những yêu cầu như không tự tạo điều luật, nêu nguồn và phân biệt quy định pháp luật với ví dụ giả định giúp hạn chế câu trả lời thiếu căn cứ. Đây là yếu tố quan trọng đối với chủ đề pháp luật bảo vệ dữ liệu cá nhân.</p><p>Thứ năm, tự kiểm tra và ví dụ mẫu. Prompt nâng cao yêu cầu rà soát tính chính xác, độ đầy đủ và tính logic trước khi trả lời. Tuy nhiên, việc tự kiểm tra không thay thế được việc đối chiếu với nguồn chính thức. Trong thử nghiệm này, các prompt nâng cao chưa sử dụng ví dụ mẫu theo đúng kỹ thuật few-shot prompting; do đó, chưa đủ cơ sở để kết luận về hiệu quả của kỹ thuật này.</p><p>Nhìn chung, prompt cải tiến và nâng cao tạo ra yêu cầu rõ ràng hơn so với prompt cơ bản. Dù vậy, mức độ hiệu quả cần được xem xét theo từng tác vụ, bởi yêu cầu quá chi tiết có thể làm tăng độ dài câu trả lời mà chưa chắc cải thiện độ chính xác.</p><h2>6. Nguyên tắc và mẹo viết prompt hiệu quả</h2><p>Từ kết quả thử nghiệm ba tác vụ, có thể khái quát các nguyên tắc viết prompt theo hướng vừa làm rõ yêu cầu, vừa kiểm soát chất lượng đầu ra. Các ví dụ dưới đây được lấy trực tiếp từ những prompt đã sử dụng trong báo cáo.</p><div class='table-wrap'><table><tr><th>Nguyên tắc</th><th>Ví dụ từ bài thực hành</th><th>Ý nghĩa và lưu ý</th></tr><tr><td>1. Xác định mục tiêu cụ thể</td><td>Prompt cơ bản yêu cầu “tóm tắt tài liệu”; prompt nâng cao yêu cầu “xác định vấn đề nghiên cứu” và “chọn lọc 3–5 luận điểm chính”.</td><td>Mục tiêu rõ giúp AI tập trung vào nhiệm vụ. Cần nói rõ muốn tóm tắt, giải thích hay đánh giá, thay vì chỉ yêu cầu chung chung.</td></tr><tr><td>2. Nêu bối cảnh và đối tượng</td><td>“Đóng vai trợ giảng đại học… cho sinh viên Luật”; “giải thích… cho sinh viên năm thứ hai”.</td><td>Bối cảnh định hướng thuật ngữ, độ sâu và cách diễn đạt. Tuy nhiên, giao vai trò không tự bảo đảm câu trả lời chính xác.</td></tr><tr><td>3. Chia nhiệm vụ thành các bước</td><td>Prompt giải thích nâng cao lần lượt yêu cầu nêu định nghĩa, lập bảng phân biệt, phân tích hai tình huống và đặt ba câu hỏi kiểm tra.</td><td>Các bước giúp hạn chế bỏ sót. Với tình huống pháp lý, có thể yêu cầu xác định vấn đề, quy tắc áp dụng, phân tích dữ kiện và kết luận.</td></tr><tr><td>4. Quy định định dạng đầu ra</td><td>Prompt tóm tắt cải tiến giới hạn “250–300 từ” và chia thành bốn phần; prompt tạo câu hỏi quy định ba câu trắc nghiệm, một câu tự luận và một tình huống.</td><td>Độ dài, đề mục, bảng và số lượng câu hỏi làm kết quả dễ đọc, dễ so sánh. Chỉ nên quy định định dạng phục vụ trực tiếp mục tiêu.</td></tr><tr><td>5. Đặt giới hạn và yêu cầu kiểm chứng</td><td>Prompt nâng cao yêu cầu “Không tự tạo trích dẫn, số liệu hoặc điều luật” và “Kiểm tra hiệu lực văn bản và điều khoản trước khi viện dẫn”.</td><td>Ràng buộc làm rõ điều AI không được suy đoán. Với pháp luật, vẫn phải đối chiếu văn bản chính thức; lời yêu cầu kiểm tra không thay thế kiểm chứng độc lập.</td></tr><tr><td>6. Đánh giá và điều chỉnh bằng kết quả</td><td>Báo cáo so sánh ba mức prompt theo năm tiêu chí: độ chính xác, tính đầy đủ, cấu trúc, mức độ hữu ích và khả năng kiểm chứng.</td><td>Không mặc định prompt dài nhất là tốt nhất. Hãy phát hiện thiếu sót từ đầu ra rồi bổ sung yêu cầu tương ứng; giữ cùng chủ đề và đầu vào để so sánh có ý nghĩa.</td></tr></table></div><p>Có thể khái quát quy trình viết prompt thành bốn bước: (1) xác định kết quả cần đạt; (2) cung cấp bối cảnh và dữ liệu đầu vào; (3) quy định cách trình bày cùng giới hạn cần tuân thủ; (4) kiểm tra đầu ra và điều chỉnh yêu cầu. Chẳng hạn, từ yêu cầu “Tạo 5 câu hỏi ôn tập”, prompt được cải tiến bằng cách xác định đối tượng là sinh viên năm thứ hai và quy định dạng câu hỏi; phiên bản nâng cao tiếp tục bổ sung mục tiêu học tập, thang điểm, căn cứ pháp luật và bước rà soát. Đây là quá trình cải thiện yêu cầu dựa trên kết quả thực tế, không đơn thuần là kéo dài câu lệnh.</p><p>7. Kết luận</p><p>Báo cáo đã tiến hành thử nghiệm ba phiên bản prompt gồm cơ bản, cải tiến và nâng cao đối với ba tác vụ học tập về pháp luật bảo vệ dữ liệu cá nhân tại Việt Nam. Qua việc so sánh kết quả, có thể nhận thấy việc bổ sung vai trò, bối cảnh, cấu trúc đầu ra và tiêu chí kiểm tra giúp yêu cầu đối với AI trở nên rõ ràng hơn, qua đó hỗ trợ người học tiếp cận thông tin có hệ thống.</p><p>Tuy nhiên, prompt chi tiết không bảo đảm tuyệt đối tính chính xác của câu trả lời. Báo cáo còn hạn chế ở phạm vi thử nghiệm và việc đánh giá kết quả chủ yếu dựa trên các tiêu chí định tính. Trong lĩnh vực pháp luật, người học cần kiểm chứng điều khoản, hiệu lực văn bản và nguồn trích dẫn trước khi sử dụng thông tin.</p><p>Từ đó, có thể kết luận rằng kỹ năng viết prompt là một quá trình xác định mục tiêu, thiết kế yêu cầu, thử nghiệm và điều chỉnh. Khi kết hợp kỹ năng này với tư duy phản biện và khả năng kiểm chứng thông tin, sinh viên có thể sử dụng AI hiệu quả hơn trong học tập và nghiên cứu pháp lý.</p>
+  </article>
+</body>
+</html>
